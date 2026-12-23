@@ -1,0 +1,8 @@
+# Tier 1: direct tests for contracts/counterproof.py
+pytest>=8.0
+
+# Tier 2: contract linting (same checks GenLayer Studio runs on deploy)
+genvm-lint
+
+# Tier 3: integration tests against GenLayer Studio or the simulator
+# Install separately if you need it:  pip install "genlayer-test[sim]"

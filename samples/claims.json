@@ -1,0 +1,56 @@
+[
+  {
+    "id": "geography-falsehood",
+    "description": "A plainly false factual claim. The canonical demo: one challenge, decisive counter-evidence, REFUTED after the window.",
+    "post": {
+      "claim": "The Eiffel Tower is located in London, England.",
+      "criteria": "The claim evidence must place the tower in the stated city. A page that locates it in any other city refutes the claim.",
+      "evidence_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "evidence_snapshot": "",
+      "bounty": 1000,
+      "window_seconds": 120
+    },
+    "challenge": {
+      "refutation": "The official article places the tower on the Champ de Mars in Paris, France.",
+      "counter_evidence_url": "https://en.wikipedia.org/wiki/Paris",
+      "counter_snapshot": ""
+    },
+    "expected_outcome": "REFUTED"
+  },
+  {
+    "id": "clean-data-unverifiable",
+    "description": "A claim whose evidence page does not contain what the claim asserts. The honest result is UNDECIDED, and the bounty goes back to the poster.",
+    "post": {
+      "claim": "The training corpus was deduplicated and PII-scrubbed before use.",
+      "criteria": "The evidence page must state the deduplication ratio and name the PII scrubbing step, or the claim is not settled.",
+      "evidence_url": "https://example.org/dataset-card",
+      "evidence_snapshot": "Dataset card: 4.2M documents, deduplicated at 11%, manual review of 500 samples.",
+      "bounty": 500,
+      "window_seconds": 600
+    },
+    "challenge": {
+      "refutation": "The card reports a deduplication ratio but never names a PII scrubbing step.",
+      "counter_evidence_url": "https://example.org/dataset-card#limitations",
+      "counter_snapshot": "Limitations: PII handling is out of scope for this release."
+    },
+    "expected_outcome": "UNDECIDED"
+  },
+  {
+    "id": "healthy-claim-survives",
+    "description": "A claim that holds up: the challenge fails on the fixed criteria, the poster keeps the bounty and collects every bond.",
+    "post": {
+      "claim": "The nightly build is green on main for the last 30 days.",
+      "criteria": "The evidence page must show a continuous 30-day run of passing builds with no gap.",
+      "evidence_url": "https://ci.example.org/main/history",
+      "evidence_snapshot": "main — 30 consecutive passing runs, 11–10 Jan, no gaps, no retries after merge.",
+      "bounty": 2000,
+      "window_seconds": 3600
+    },
+    "challenge": {
+      "refutation": "Two of the runs were retried after a flaky infrastructure failure.",
+      "counter_evidence_url": "https://ci.example.org/main/flakes",
+      "counter_snapshot": "Run 14 and run 22 retried once each; both passed on the second attempt."
+    },
+    "expected_outcome": "SURVIVES"
+  }
+]
